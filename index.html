@@ -1,0 +1,3153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savanna Delights | Authentic African Cuisine</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #e67e22;
+            --primary-dark: #d35400;
+            --secondary: #2c3e50;
+            --light: #ecf0f1;
+            --dark: #1a1a1a;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #1a2530;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #219653;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--primary);
+            color: white;
+            font-size: 12px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding-top: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* Menu Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--secondary);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+        }
+        
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .filter-btn {
+            padding: 8px 16px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .dietary-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .dietary-filter {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px);
+        }
+        
+        .menu-item-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .menu-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .menu-item:hover .menu-item-image img {
+            transform: scale(1.1);
+        }
+        
+        .menu-item-badges {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 500;
+            color: white;
+        }
+        
+        .badge-vegan {
+            background-color: var(--success);
+        }
+        
+        .badge-gluten-free {
+            background-color: var(--info);
+        }
+        
+        .badge-popular {
+            background-color: var(--warning);
+        }
+        
+        .badge-sold-out {
+            background-color: var(--danger);
+        }
+        
+        .menu-item-content {
+            padding: 20px;
+        }
+        
+        .menu-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .menu-item-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .menu-item-price {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .menu-item-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .menu-item-actions {
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .add-to-cart {
+            padding: 8px 16px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .add-to-cart:hover {
+            background-color: var(--primary-dark);
+        }
+        
+        .add-to-cart.sold-out {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        
+        .customize-btn {
+            background-color: transparent;
+            border: none;
+            color: var(--primary);
+            cursor: pointer;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .customize-btn:hover {
+            color: var(--primary-dark);
+            text-decoration: underline;
+        }
+        
+        /* Cart Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 8px;
+            overflow: hidden;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-header {
+            padding: 20px;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+        
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .cart-item-info {
+            flex-grow: 1;
+        }
+        
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-customization {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .cart-item-price {
+            font-weight: 600;
+            color: var(--primary);
+            margin-left: 20px;
+        }
+        
+        .cart-item-quantity {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-left: 20px;
+        }
+        
+        .quantity-btn {
+            width: 24px;
+            height: 24px;
+            background-color: #eee;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .cart-item-remove {
+            color: var(--danger);
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        
+        .cart-summary {
+            padding-top: 20px;
+            border-top: 2px dashed #eee;
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        
+        .summary-total {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+        
+        .modal-footer {
+            padding: 20px;
+            background-color: #f9f9f9;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        /* Customize Modal */
+        .customize-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .form-group label {
+            font-weight: 500;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .option-price {
+            font-size: 14px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+        
+        /* Checkout Modal */
+        .checkout-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .payment-options {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-option {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .payment-option:hover, .payment-option.active {
+            border-color: var(--primary);
+            background-color: rgba(230, 126, 34, 0.05);
+        }
+        
+        .payment-option i {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        /* Order Tracking */
+        .order-status {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .order-status::before {
+            content: '';
+            position: absolute;
+            top: 25px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+        
+        .status-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: white;
+            border: 2px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+            font-size: 20px;
+            color: #ddd;
+        }
+        
+        .step-icon.active {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .step-icon.completed {
+            border-color: var(--success);
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .step-label.active {
+            color: var(--primary);
+        }
+        
+        .step-label.completed {
+            color: var(--success);
+        }
+        
+        /* About Section */
+        .about-section {
+            background-color: #fff;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-image {
+            flex: 1;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .feature {
+            flex-basis: calc(50% - 10px);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(230, 126, 34, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .feature-text h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .feature-text p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: #f5f5f5;
+        }
+        
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+        
+        .testimonial-track {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial {
+            min-width: 100%;
+            padding: 0 20px;
+        }
+        
+        .testimonial-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        
+        .testimonial-content::before {
+            content: '\201C';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 60px;
+            color: rgba(230, 126, 34, 0.2);
+            font-family: Georgia, serif;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .author-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: var(--secondary);
+        }
+        
+        .author-info p {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .testimonial-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .testimonial-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: white;
+        }
+        
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(230, 126, 34, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        
+        .contact-text {
+            color: #555;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-5px);
+            background-color: var(--primary-dark);
+        }
+        
+        .contact-form {
+            flex: 1;
+        }
+        
+        .contact-form h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 14px;
+            color: #bbb;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .feature {
+                flex-basis: 100%;
+            }
+            
+            .form-row {
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section {
+                padding: 60px 0;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 28px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+        }
+        
+        /* Mobile Menu */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 80%;
+            height: 100%;
+            background-color: white;
+            z-index: 1001;
+            transition: left 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            overflow-y: auto;
+        }
+        
+        .mobile-nav.active {
+            left: 0;
+        }
+        
+        .mobile-nav-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .close-nav {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        .mobile-nav-links {
+            list-style: none;
+            padding: 20px;
+        }
+        
+        .mobile-nav-links li {
+            margin-bottom: 15px;
+        }
+        
+        .mobile-nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-size: 18px;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            display: none;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        /* QR Code Modal */
+        .qr-code-container {
+            text-align: center;
+        }
+        
+        .qr-code {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .qr-code img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .qr-instructions {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        /* Language Selector */
+        .language-selector {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .current-language {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+        
+        .language-options {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 4px;
+            width: 150px;
+            display: none;
+            z-index: 100;
+        }
+        
+        .language-options.active {
+            display: block;
+        }
+        
+        .language-option {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .language-option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .language-flag {
+            width: 20px;
+            height: 15px;
+            object-fit: cover;
+        }
+        
+        /* Order Confirmation */
+        .order-confirmation {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        .confirmation-icon {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+        
+        .confirmation-message {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        .order-number {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #666;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease forwards;
+        }
+        
+        @keyframes slideUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .slide-up {
+            animation: slideUp 0.5s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">Savanna<span>Delights</span></a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li class="cart-icon" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </li>
+                <li class="language-selector">
+                    <div class="current-language" id="currentLanguage">
+                        <img src="https://flagcdn.com/w20/us.png" alt="English" class="language-flag">
+                        <span>EN</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="language-options" id="languageOptions">
+                        <div class="language-option" data-lang="en">
+                            <img src="https://flagcdn.com/w20/us.png" alt="English" class="language-flag">
+                            <span>English</span>
+                        </div>
+                        <div class="language-option" data-lang="sw">
+                            <img src="https://flagcdn.com/w20/ke.png" alt="Swahili" class="language-flag">
+                            <span>Swahili</span>
+                        </div>
+                        <div class="language-option" data-lang="fr">
+                            <img src="https://flagcdn.com/w20/fr.png" alt="French" class="language-flag">
+                            <span>French</span>
+                        </div>
+                    </div>
+                </li>
+            </ul>
+            
+            <div class="mobile-menu" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav" id="mobileNav">
+        <div class="mobile-nav-header">
+            <a href="#" class="logo">Savanna<span>Delights</span></a>
+            <button class="close-nav" id="closeNav">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#" id="mobileCart">Cart <span class="cart-count">0</span></a></li>
+        </ul>
+    </div>
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Experience Authentic African Cuisine</h1>
+            <p>Discover the rich flavors and culinary traditions of Africa with our carefully crafted dishes made from the freshest ingredients.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn">Explore Our Menu</a>
+                <a href="#" class="btn btn-outline" id="qrCodeBtn">Table QR Ordering</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Menu Section -->
+    <section class="section" id="menu">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Menu</h2>
+            </div>
+            
+            <div class="menu-filters">
+                <button class="filter-btn active" data-category="all">All</button>
+                <button class="filter-btn" data-category="starters">Starters</button>
+                <button class="filter-btn" data-category="main">Main Courses</button>
+                <button class="filter-btn" data-category="desserts">Desserts</button>
+                <button class="filter-btn" data-category="drinks">Drinks</button>
+            </div>
+            
+            <div class="dietary-filters">
+                <label class="dietary-filter">
+                    <input type="checkbox" data-filter="vegan"> Vegan
+                </label>
+                <label class="dietary-filter">
+                    <input type="checkbox" data-filter="gluten-free"> Gluten-Free
+                </label>
+                <label class="dietary-filter">
+                    <input type="checkbox" data-filter="popular"> Popular
+                </label>
+            </div>
+            
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items will be dynamically generated here -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Story</h2>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Restaurant">
+                </div>
+                
+                <div class="about-text">
+                    <h2>Bringing African Flavors to Your Table</h2>
+                    <p>Founded in 2015, Savanna Delights has been on a mission to share the diverse and rich culinary heritage of Africa with food lovers. Our journey began with a simple idea: to create an authentic dining experience that celebrates the traditions, spices, and cooking techniques from across the African continent.</p>
+                    <p>Every dish we serve tells a story - from the aromatic spices of North Africa to the hearty stews of West Africa and the flavorful grills of East Africa. Our chefs, trained in traditional cooking methods, bring these stories to life on your plate.</p>
+                    
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Authentic Recipes</h4>
+                                <p>Traditional dishes prepared with care</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Fresh Ingredients</h4>
+                                <p>Locally sourced and seasonal produce</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Community Focus</h4>
+                                <p>Supporting local farmers and producers</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature">
+                            <div class="feature-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Award Winning</h4>
+                                <p>Recognized for culinary excellence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Customers Say</h2>
+            </div>
+            
+            <div class="testimonial-slider" id="testimonialSlider">
+                <div class="testimonial-track" id="testimonialTrack">
+                    <!-- Testimonials will be dynamically generated here -->
+                </div>
+                
+                <div class="testimonial-controls">
+                    <button class="testimonial-btn" id="prevTestimonial">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <button class="testimonial-btn" id="nextTestimonial">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Get In Touch</h2>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Contact Information</h3>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                123 Savanna Street, Nairobi, Kenya
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                +254 712 345 678
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                info@savannadelights.com
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                Mon - Sun: 10:00 AM - 10:00 PM
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subject" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <textarea class="form-control" rows="5" placeholder="Your Message" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Savanna Delights</h3>
+                    <p>Experience the authentic taste of Africa with our carefully crafted dishes made from the freshest ingredients.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Useful Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for updates and special offers.</p>
+                    <form class="footer-form">
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <button type="submit" class="btn">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Savanna Delights. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Your Cart</h3>
+                <button class="close-modal" id="closeCartModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be dynamically generated here -->
+                </div>
+                
+                <div class="cart-summary" id="cartSummary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">$0.00</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>Delivery Fee:</span>
+                        <span id="deliveryFee">$0.00</span>
+                    </div>
+                    <div class="summary-row summary-total">
+                        <span>Total:</span>
+                        <span id="total">$0.00</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="continueShoppingBtn">Continue Shopping</button>
+                <button class="btn" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Customize Modal -->
+    <div class="modal" id="customizeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Customize Your Order</h3>
+                <button class="close-modal" id="closeCustomizeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="customize-form" id="customizeForm">
+                    <!-- Customization options will be dynamically generated here -->
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelCustomizeBtn">Cancel</button>
+                <button class="btn" id="addCustomizedItemBtn">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Checkout</h3>
+                <button class="close-modal" id="closeCheckoutModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="checkout-form">
+                    <div class="form-group">
+                        <label>Delivery Option</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="deliveryOption" value="delivery" checked> Delivery
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="deliveryOption" value="pickup"> Pickup
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Delivery Time</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="deliveryTime" value="now" checked> As Soon As Possible
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="deliveryTime" value="later"> Schedule for Later
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group" id="scheduledTimeContainer" style="display: none;">
+                        <label>Select Time</label>
+                        <input type="datetime-local" class="form-control" id="scheduledTime">
+                    </div>
+                    
+                    <div id="deliveryDetailsContainer">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>First Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Name</label>
+                                <input type="text" class="form-control" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Delivery Address</label>
+                            <input type="text" class="form-control" placeholder="Street Address" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Apartment, Suite, etc. (optional)">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="City" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" class="form-control" placeholder="Postal Code" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Special Instructions (Optional)</label>
+                        <textarea class="form-control" rows="3" placeholder="Any special requests or delivery instructions"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div class="payment-options">
+                            <div class="payment-option active" data-payment="mpesa">
+                                <i class="fas fa-mobile-alt"></i>
+                                <div>M-Pesa</div>
+                            </div>
+                            <div class="payment-option" data-payment="paypal">
+                                <i class="fab fa-paypal"></i>
+                                <div>PayPal</div>
+                            </div>
+                            <div class="payment-option" data-payment="card">
+                                <i class="far fa-credit-card"></i>
+                                <div>Credit Card</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="mpesaPaymentForm">
+                        <div class="form-group">
+                            <label>M-Pesa Phone Number</label>
+                            <input type="tel" class="form-control" placeholder="e.g., 07XX XXX XXX" required>
+                        </div>
+                    </div>
+                    
+                    <div id="cardPaymentForm" style="display: none;">
+                        <div class="form-group">
+                            <label>Card Number</label>
+                            <input type="text" class="form-control" placeholder="XXXX XXXX XXXX XXXX" required>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Expiry Date</label>
+                                <input type="text" class="form-control" placeholder="MM/YY" required>
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" class="form-control" placeholder="XXX" required>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="paypalPaymentForm" style="display: none;">
+                        <div class="form-group">
+                            <p>You will be redirected to PayPal to complete your payment.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="checkoutSubtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Delivery Fee:</span>
+                            <span id="checkoutDeliveryFee">$0.00</span>
+                        </div>
+                        <div class="summary-row summary-total">
+                            <span>Total:</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="backToCartBtn">Back to Cart</button>
+                <button class="btn btn-success" id="placeOrderBtn">Place Order</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="orderConfirmationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Order Confirmation</h3>
+                <button class="close-modal" id="closeOrderConfirmationModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="order-confirmation">
+                    <div class="confirmation-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="confirmation-message">Thank You for Your Order!</div>
+                    <div class="order-number">Order #: <span id="orderNumber">SD12345</span></div>
+                    
+                    <p>Your order has been received and is being processed. You will receive a confirmation email shortly.</p>
+                    
+                    <div class="order-status">
+                        <div class="status-step">
+                            <div class="step-icon completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="step-label completed">Order Placed</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="step-icon active">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="step-label active">Preparing</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="step-icon">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <div class="step-label">On the Way</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="step-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="step-label">Delivered</div>
+                        </div>
+                    </div>
+                    
+                    <p>Estimated delivery time: <span id="estimatedDelivery">30-45 minutes</span></p>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn" id="trackOrderBtn">Track Order</button>
+                <button class="btn btn-outline" id="continueShoppingAfterOrderBtn">Continue Shopping</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- QR Code Modal -->
+    <div class="modal" id="qrCodeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Table QR Ordering</h3>
+                <button class="close-modal" id="closeQrCodeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="qr-code-container">
+                    <div class="qr-code">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https://savannadelights.com/table-order" alt="QR Code">
+                    </div>
+                    
+                    <div class="qr-instructions">
+                        <p>Scan this QR code with your smartphone camera to access our digital menu and place your order directly from your table.</p>
+                        <p>Your order will be prepared and brought to your table without the need to wait for a server.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn" id="downloadQrBtn">Download QR Code</button>
+                <button class="btn btn-outline" id="closeQrBtn">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Track Order Modal -->
+    <div class="modal" id="trackOrderModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Track Your Order</h3>
+                <button class="close-modal" id="closeTrackOrderModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="order-tracking">
+                    <div class="order-number">Order #: <span>SD12345</span></div>
+                    
+                    <div class="order-status">
+                        <div class="status-step">
+                            <div class="step-icon completed">
+                                <i class="fas fa-check"></i>
+                            </div>
+                            <div class="step-label completed">Order Placed</div>
+                            <div class="step-time">12:30 PM</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="step-icon completed">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <div class="step-label completed">Preparing</div>
+                            <div class="step-time">12:35 PM</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="step-icon active">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <div class="step-label active">On the Way</div>
+                            <div class="step-time">12:50 PM</div>
+                        </div>
+                        <div class="status-step">
+                            <div class="step-icon">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="step-label">Delivered</div>
+                            <div class="step-time">--:--</div>
+                        </div>
+                    </div>
+                    
+                    <div class="delivery-info">
+                        <h4>Delivery Information</h4>
+                        <p><strong>Estimated Arrival:</strong> 1:15 PM</p>
+                        <p><strong>Delivery Address:</strong> 123 Customer Street, Nairobi</p>
+                        <p><strong>Delivery Person:</strong> John D.</p>
+                        <p><strong>Contact:</strong> +254 712 345 678</p>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <h4>Order Summary</h4>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <span>1x Jollof Rice with Grilled Chicken</span>
+                                <span>$12.99</span>
+                            </div>
+                            <div class="order-item">
+                                <span>1x Mango Juice</span>
+                                <span>$3.99</span>
+                            </div>
+                        </div>
+                        <div class="order-total">
+                            <span>Total:</span>
+                            <span>$16.98</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn" id="contactDriverBtn">Contact Driver</button>
+                <button class="btn btn-outline" id="closeTrackingBtn">Close</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Menu Data
+        const menuData = [
+            {
+                id: 1,
+                name: "Jollof Rice with Grilled Chicken",
+                description: "Flavorful West African rice dish cooked in tomato sauce with herbs and spices, served with tender grilled chicken.",
+                price: 12.99,
+                image: "https://images.unsplash.com/photo-1604329760661-e71dc83f8f26?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "main",
+                dietary: ["popular"],
+                available: true,
+                customization: {
+                    spiceLevel: [
+                        { name: "Mild", price: 0 },
+                        { name: "Medium", price: 0 },
+                        { name: "Spicy", price: 0 }
+                    ],
+                    extras: [
+                        { name: "Extra Chicken", price: 3.99 },
+                        { name: "Plantains", price: 2.99 },
+                        { name: "Coleslaw", price: 1.99 }
+                    ]
+                }
+            },
+            {
+                id: 2,
+                name: "Ethiopian Injera with Doro Wat",
+                description: "Sourdough flatbread served with spicy chicken stew, a traditional Ethiopian dish with berbere spice blend.",
+                price: 14.99,
+                image: "https://images.unsplash.com/photo-1567364667030-4d63bae6dcc4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "main",
+                dietary: ["popular"],
+                available: true,
+                customization: {
+                    spiceLevel: [
+                        { name: "Mild", price: 0 },
+                        { name: "Medium", price: 0 },
+                        { name: "Spicy", price: 0 }
+                    ],
+                    extras: [
+                        { name: "Extra Injera", price: 1.99 },
+                        { name: "Mixed Vegetables", price: 2.99 }
+                    ]
+                }
+            },
+            {
+                id: 3,
+                name: "Moroccan Tagine",
+                description: "Slow-cooked savory stew with tender lamb, dried fruits, and aromatic spices, served with couscous.",
+                price: 16.99,
+                image: "https://images.unsplash.com/photo-1541518763669-27fef04b14ea?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80",
+                category: "main",
+                dietary: [],
+                available: true,
+                customization: {
+                    meatChoice: [
+                        { name: "Lamb", price: 0 },
+                        { name: "Chicken", price: -2 },
+                        { name: "Vegetable", price: -3, dietary: ["vegan"] }
+                    ],
+                    extras: [
+                        { name: "Extra Couscous", price: 1.99 },
+                        { name: "Mixed Olives", price: 2.99 }
+                    ]
+                }
+            },
+            {
+                id: 4,
+                name: "South African Bobotie",
+                description: "Spiced minced meat baked with an egg-based topping, served with yellow rice and chutney.",
+                price: 13.99,
+                image: "https://images.unsplash.com/photo-1505253716362-afaea1d3d1af?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80",
+                category: "main",
+                dietary: [],
+                available: true,
+                customization: {
+                    extras: [
+                        { name: "Extra Chutney", price: 0.99 },
+                        { name: "Side Salad", price: 2.99 }
+                    ]
+                }
+            },
+            {
+                id: 5,
+                name: "Samosas",
+                description: "Crispy pastry filled with spiced vegetables or minced meat, served with tamarind chutney.",
+                price: 6.99,
+                image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "starters",
+                dietary: ["popular"],
+                available: true,
+                customization: {
+                    fillingChoice: [
+                        { name: "Vegetable", price: 0, dietary: ["vegan"] },
+                        { name: "Beef", price: 1 },
+                        { name: "Chicken", price: 1 }
+                    ],
+                    quantity: [
+                        { name: "3 pieces", price: 0 },
+                        { name: "6 pieces", price: 5.99 }
+                    ]
+                }
+            },
+            {
+                id: 6,
+                name: "Peri Peri Chicken Wings",
+                description: "Spicy grilled chicken wings marinated in African bird's eye chili sauce.",
+                price: 8.99,
+                image: "https://images.unsplash.com/photo-1527477396000-e27163b481c2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "starters",
+                dietary: ["gluten-free"],
+                available: true,
+                customization: {
+                    spiceLevel: [
+                        { name: "Mild", price: 0 },
+                        { name: "Medium", price: 0 },
+                        { name: "Hot", price: 0 },
+                        { name: "Extra Hot", price: 0 }
+                    ],
+                    quantity: [
+                        { name: "6 pieces", price: 0 },
+                        { name: "12 pieces", price: 7.99 }
+                    ]
+                }
+            },
+            {
+                id: 7,
+                name: "Malva Pudding",
+                description: "Sweet and sticky South African dessert with apricot jam, served warm with custard or ice cream.",
+                price: 5.99,
+                image: "https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80",
+                category: "desserts",
+                dietary: [],
+                available: true,
+                customization: {
+                    topping: [
+                        { name: "Custard", price: 0 },
+                        { name: "Vanilla Ice Cream", price: 0 },
+                        { name: "Whipped Cream", price: 0 }
+                    ]
+                }
+            },
+            {
+                id: 8,
+                name: "Koeksister",
+                description: "Traditional South African dessert of fried dough infused with honey or syrup and coated with coconut.",
+                price: 4.99,
+                image: "https://images.unsplash.com/photo-1587314168485-3236d6710814?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80",
+                category: "desserts",
+                dietary: ["popular"],
+                available: false,
+                customization: {
+                    quantity: [
+                        { name: "2 pieces", price: 0 },
+                        { name: "4 pieces", price: 3.99 }
+                    ]
+                }
+            },
+            {
+                id: 9,
+                name: "Mango Juice",
+                description: "Refreshing juice made from ripe African mangoes, served chilled.",
+                price: 3.99,
+                image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80",
+                category: "drinks",
+                dietary: ["vegan", "gluten-free"],
+                available: true,
+                customization: {
+                    size: [
+                        { name: "Regular", price: 0 },
+                        { name: "Large", price: 1.50 }
+                    ],
+                    extras: [
+                        { name: "Add Ginger", price: 0.50 },
+                        { name: "Add Mint", price: 0.50 }
+                    ]
+                }
+            },
+            {
+                id: 10,
+                name: "Ethiopian Coffee",
+                description: "Traditional Ethiopian coffee ceremony experience with freshly roasted beans.",
+                price: 4.99,
+                image: "https://images.unsplash.com/photo-1559496417-e7f25cb247f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80",
+                category: "drinks",
+                dietary: ["vegan", "gluten-free"],
+                available: true,
+                customization: {
+                    style: [
+                        { name: "Black", price: 0 },
+                        { name: "With Milk", price: 0.50 },
+                        { name: "With Sugar", price: 0 },
+                        { name: "With Milk & Sugar", price: 0.50 }
+                    ]
+                }
+            },
+            {
+                id: 11,
+                name: "Bunny Chow",
+                description: "South African fast food consisting of a hollowed-out loaf of bread filled with curry.",
+                price: 11.99,
+                image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1371&q=80",
+                category: "main",
+                dietary: ["popular"],
+                available: true,
+                customization: {
+                    fillingChoice: [
+                        { name: "Chicken Curry", price: 0 },
+                        { name: "Beef Curry", price: 1 },
+                        { name: "Vegetable Curry", price: -1, dietary: ["vegan"] }
+                    ],
+                    spiceLevel: [
+                        { name: "Mild", price: 0 },
+                        { name: "Medium", price: 0 },
+                        { name: "Spicy", price: 0 }
+                    ]
+                }
+            },
+            {
+                id: 12,
+                name: "Fufu with Egusi Soup",
+                description: "Smooth dough made from cassava served with melon seed soup with leafy greens and protein.",
+                price: 13.99,
+                image: "https://images.unsplash.com/photo-1643275590906-abe3e90ea426?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80",
+                category: "main",
+                dietary: [],
+                available: true,
+                customization: {
+                    proteinChoice: [
+                        { name: "Beef", price: 0 },
+                        { name: "Goat", price: 1 },
+                        { name: "Fish", price: 0 },
+                        { name: "Vegetable Only", price: -2, dietary: ["vegan"] }
+                    ]
+                }
+            }
+        ];
+        
+        // Testimonials Data
+        const testimonials = [
+            {
+                text: "The Jollof Rice was absolutely amazing! It reminded me of my grandmother's cooking. The flavors were authentic and the service was excellent.",
+                name: "Amara K.",
+                location: "Nairobi, Kenya",
+                image: "https://randomuser.me/api/portraits/women/45.jpg"
+            },
+            {
+                text: "I've tried many African restaurants, but Savanna Delights stands out. The Ethiopian platter was perfect for sharing and introduced my friends to new flavors they loved!",
+                name: "David M.",
+                location: "London, UK",
+                image: "https://randomuser.me/api/portraits/men/32.jpg"
+            },
+            {
+                text: "The online ordering system is so convenient! I ordered for a family gathering and everything arrived hot and delicious. The Peri Peri Chicken Wings were a hit!",
+                name: "Sophia N.",
+                location: "Cape Town, South Africa",
+                image: "https://randomuser.me/api/portraits/women/68.jpg"
+            },
+            {
+                text: "As someone with dietary restrictions, I appreciate how accommodating they are. The vegan options are clearly marked and absolutely delicious!",
+                name: "James O.",
+                location: "Toronto, Canada",
+                image: "https://randomuser.me/api/portraits/men/92.jpg"
+            }
+        ];
+        
+        // Cart Array
+        let cart = [];
+        let currentItem = null;
+        let currentTestimonialIndex = 0;
+        
+        // DOM Elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize Menu
+            renderMenu(menuData);
+            
+            // Initialize Testimonials
+            renderTestimonials();
+            
+            // Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileNav = document.getElementById('mobileNav');
+            const closeNav = document.getElementById('closeNav');
+            const overlay = document.getElementById('overlay');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                mobileNav.classList.add('active');
+                overlay.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeNav.addEventListener('click', function() {
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            overlay.addEventListener('click', function() {
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                document.body.style.overflow = '';
+                closeAllModals();
+            });
+            
+            // Language Selector
+            const currentLanguage = document.getElementById('currentLanguage');
+            const languageOptions = document.getElementById('languageOptions');
+            
+            currentLanguage.addEventListener('click', function() {
+                languageOptions.classList.toggle('active');
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!currentLanguage.contains(e.target) && !languageOptions.contains(e.target)) {
+                    languageOptions.classList.remove('active');
+                }
+            });
+            
+            const languageOption = document.querySelectorAll('.language-option');
+            languageOption.forEach(option => {
+                option.addEventListener('click', function() {
+                    const lang = this.getAttribute('data-lang');
+                    const flag = this.querySelector('.language-flag').src;
+                    const langText = lang.toUpperCase();
+                    
+                    document.querySelector('#currentLanguage .language-flag').src = flag;
+                    document.querySelector('#currentLanguage span').textContent = langText;
+                    
+                    languageOptions.classList.remove('active');
+                    
+                    // Here you would implement actual language change functionality
+                    console.log(`Language changed to ${lang}`);
+                });
+            });
+            
+            // Menu Filters
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const category = this.getAttribute('data-category');
+                    filterMenu();
+                });
+            });
+            
+            const dietaryFilters = document.querySelectorAll('.dietary-filter input');
+            dietaryFilters.forEach(filter => {
+                filter.addEventListener('change', function() {
+                    filterMenu();
+                });
+            });
+            
+            // Cart Modal
+            const cartIcon = document.getElementById('cartIcon');
+            const mobileCart = document.getElementById('mobileCart');
+            const cartModal = document.getElementById('cartModal');
+            const closeCartModal = document.getElementById('closeCartModal');
+            const continueShoppingBtn = document.getElementById('continueShoppingBtn');
+            
+            cartIcon.addEventListener('click', function() {
+                cartModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                updateCart();
+            });
+            
+            mobileCart.addEventListener('click', function(e) {
+                e.preventDefault();
+                cartModal.classList.add('active');
+                mobileNav.classList.remove('active');
+                document.body.style.overflow = 'hidden';
+                updateCart();
+            });
+            
+            closeCartModal.addEventListener('click', function() {
+                cartModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            continueShoppingBtn.addEventListener('click', function() {
+                cartModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            // Customize Modal
+            const customizeModal = document.getElementById('customizeModal');
+            const closeCustomizeModal = document.getElementById('closeCustomizeModal');
+            const cancelCustomizeBtn = document.getElementById('cancelCustomizeBtn');
+            const addCustomizedItemBtn = document.getElementById('addCustomizedItemBtn');
+            
+            closeCustomizeModal.addEventListener('click', function() {
+                customizeModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            cancelCustomizeBtn.addEventListener('click', function() {
+                customizeModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            addCustomizedItemBtn.addEventListener('click', function() {
+                if (currentItem) {
+                    const customizations = {};
+                    const form = document.getElementById('customizeForm');
+                    
+                    // Get all select elements
+                    const selects = form.querySelectorAll('select');
+                    selects.forEach(select => {
+                        const optionName = select.name;
+                        const selectedOption = select.options[select.selectedIndex];
+                        const optionValue = selectedOption.textContent;
+                        const optionPrice = parseFloat(selectedOption.getAttribute('data-price') || 0);
+                        
+                        customizations[optionName] = {
+                            value: optionValue,
+                            price: optionPrice
+                        };
+                    });
+                    
+                    // Get all radio inputs
+                    const radioGroups = form.querySelectorAll('.radio-group');
+                    radioGroups.forEach(group => {
+                        const groupName = group.getAttribute('data-group');
+                        const checkedRadio = group.querySelector('input[type="radio"]:checked');
+                        
+                        if (checkedRadio) {
+                            const optionValue = checkedRadio.getAttribute('data-value');
+                            const optionPrice = parseFloat(checkedRadio.getAttribute('data-price') || 0);
+                            
+                            customizations[groupName] = {
+                                value: optionValue,
+                                price: optionPrice
+                            };
+                        }
+                    });
+                    
+                    // Get all checkbox inputs
+                    const checkboxGroups = form.querySelectorAll('.checkbox-group');
+                    checkboxGroups.forEach(group => {
+                        const groupName = group.getAttribute('data-group');
+                        const checkedBoxes = group.querySelectorAll('input[type="checkbox"]:checked');
+                        
+                        if (checkedBoxes.length > 0) {
+                            customizations[groupName] = [];
+                            
+                            checkedBoxes.forEach(checkbox => {
+                                const optionValue = checkbox.getAttribute('data-value');
+                                const optionPrice = parseFloat(checkbox.getAttribute('data-price') || 0);
+                                
+                                customizations[groupName].push({
+                                    value: optionValue,
+                                    price: optionPrice
+                                });
+                            });
+                        }
+                    });
+                    
+                    // Calculate total price with customizations
+                    let totalCustomizationPrice = 0;
+                    for (const key in customizations) {
+                        if (Array.isArray(customizations[key])) {
+                            customizations[key].forEach(option => {
+                                totalCustomizationPrice += option.price;
+                            });
+                        } else {
+                            totalCustomizationPrice += customizations[key].price;
+                        }
+                    }
+                    
+                    const finalPrice = currentItem.price + totalCustomizationPrice;
+                    
+                    // Add to cart
+                    addToCart({
+                        ...currentItem,
+                        customizations,
+                        finalPrice,
+                        quantity: 1
+                    });
+                    
+                    customizeModal.classList.remove('active');
+                    document.body.style.overflow = '';
+                    
+                    // Show confirmation
+                    showNotification(`${currentItem.name} added to cart!`);
+                }
+            });
+            
+            // Checkout Modal
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            const checkoutModal = document.getElementById('checkoutModal');
+            const closeCheckoutModal = document.getElementById('closeCheckoutModal');
+            const backToCartBtn = document.getElementById('backToCartBtn');
+            const placeOrderBtn = document.getElementById('placeOrderBtn');
+            
+            checkoutBtn.addEventListener('click', function() {
+                if (cart.length === 0) {
+                    showNotification('Your cart is empty!', 'error');
+                    return;
+                }
+                
+                cartModal.classList.remove('active');
+                checkoutModal.classList.add('active');
+                updateCheckoutSummary();
+            });
+            
+            closeCheckoutModal.addEventListener('click', function() {
+                checkoutModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            backToCartBtn.addEventListener('click', function() {
+                checkoutModal.classList.remove('active');
+                cartModal.classList.add('active');
+            });
+            
+            // Delivery Options
+            const deliveryOptions = document.querySelectorAll('input[name="deliveryOption"]');
+            const deliveryDetailsContainer = document.getElementById('deliveryDetailsContainer');
+            
+            deliveryOptions.forEach(option => {
+                option.addEventListener('change', function() {
+                    if (this.value === 'delivery') {
+                        deliveryDetailsContainer.style.display = 'block';
+                        document.getElementById('checkoutDeliveryFee').textContent = '$2.99';
+                        updateTotal(2.99);
+                    } else {
+                        deliveryDetailsContainer.style.display = 'none';
+                        document.getElementById('checkoutDeliveryFee').textContent = '$0.00';
+                        updateTotal(0);
+                    }
+                });
+            });
+            
+            // Delivery Time
+            const deliveryTimeOptions = document.querySelectorAll('input[name="deliveryTime"]');
+            const scheduledTimeContainer = document.getElementById('scheduledTimeContainer');
+            
+            deliveryTimeOptions.forEach(option => {
+                option.addEventListener('change', function() {
+                    scheduledTimeContainer.style.display = this.value === 'later' ? 'block' : 'none';
+                });
+            });
+            
+            // Payment Methods
+            const paymentOptions = document.querySelectorAll('.payment-option');
+            const mpesaPaymentForm = document.getElementById('mpesaPaymentForm');
+            const cardPaymentForm = document.getElementById('cardPaymentForm');
+            const paypalPaymentForm = document.getElementById('paypalPaymentForm');
+            
+            paymentOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    paymentOptions.forEach(opt => opt.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const paymentMethod = this.getAttribute('data-payment');
+                    
+                    mpesaPaymentForm.style.display = 'none';
+                    cardPaymentForm.style.display = 'none';
+                    paypalPaymentForm.style.display = 'none';
+                    
+                    if (paymentMethod === 'mpesa') {
+                        mpesaPaymentForm.style.display = 'block';
+                    } else if (paymentMethod === 'card') {
+                        cardPaymentForm.style.display = 'block';
+                    } else if (paymentMethod === 'paypal') {
+                        paypalPaymentForm.style.display = 'block';
+                    }
+                });
+            });
+            
+            // Place Order
+            placeOrderBtn.addEventListener('click', function() {
+                // Here you would implement validation and actual order processing
+                checkoutModal.classList.remove('active');
+                
+                // Show order confirmation
+                const orderConfirmationModal = document.getElementById('orderConfirmationModal');
+                orderConfirmationModal.classList.add('active');
+                
+                // Generate random order number
+                const orderNumber = 'SD' + Math.floor(10000 + Math.random() * 90000);
+                document.getElementById('orderNumber').textContent = orderNumber;
+                
+                // Clear cart
+                cart = [];
+                updateCartCount();
+            });
+            
+            // Order Confirmation Modal
+            const closeOrderConfirmationModal = document.getElementById('closeOrderConfirmationModal');
+            const continueShoppingAfterOrderBtn = document.getElementById('continueShoppingAfterOrderBtn');
+            const trackOrderBtn = document.getElementById('trackOrderBtn');
+            
+            closeOrderConfirmationModal.addEventListener('click', function() {
+                document.getElementById('orderConfirmationModal').classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            continueShoppingAfterOrderBtn.addEventListener('click', function() {
+                document.getElementById('orderConfirmationModal').classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            trackOrderBtn.addEventListener('click', function() {
+                document.getElementById('orderConfirmationModal').classList.remove('active');
+                
+                // Show tracking modal
+                document.getElementById('trackOrderModal').classList.add('active');
+            });
+            
+            // Track Order Modal
+            const closeTrackOrderModal = document.getElementById('closeTrackOrderModal');
+            const closeTrackingBtn = document.getElementById('closeTrackingBtn');
+            
+            closeTrackOrderModal.addEventListener('click', function() {
+                document.getElementById('trackOrderModal').classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            closeTrackingBtn.addEventListener('click', function() {
+                document.getElementById('trackOrderModal').classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            // QR Code Modal
+            const qrCodeBtn = document.getElementById('qrCodeBtn');
+            const qrCodeModal = document.getElementById('qrCodeModal');
+            const closeQrCodeModal = document.getElementById('closeQrCodeModal');
+            const closeQrBtn = document.getElementById('closeQrBtn');
+            
+            qrCodeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                qrCodeModal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+            
+            closeQrCodeModal.addEventListener('click', function() {
+                qrCodeModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            closeQrBtn.addEventListener('click', function() {
+                qrCodeModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+            
+            // Testimonial Controls
+            const prevTestimonialBtn = document.getElementById('prevTestimonial');
+            const nextTestimonialBtn = document.getElementById('nextTestimonial');
+            
+            prevTestimonialBtn.addEventListener('click', function() {
+                currentTestimonialIndex = (currentTestimonialIndex - 1 + testimonials.length) % testimonials.length;
+                updateTestimonialSlider();
+            });
+            
+            nextTestimonialBtn.addEventListener('click', function() {
+                currentTestimonialIndex = (currentTestimonialIndex + 1) % testimonials.length;
+                updateTestimonialSlider();
+            });
+            
+            // Contact Form
+            const contactForm = document.getElementById('contactForm');
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Message sent successfully! We will get back to you soon.');
+                this.reset();
+            });
+            
+            // Newsletter Form
+            const footerForm = document.querySelector('.footer-form');
+            footerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                showNotification('Thank you for subscribing to our newsletter!');
+                this.reset();
+            });
+        });
+        
+        // Render Menu
+        function renderMenu(items) {
+            const menuGrid = document.getElementById('menuGrid');
+            menuGrid.innerHTML = '';
+            
+            items.forEach(item => {
+                const menuItem = document.createElement('div');
+                menuItem.className = 'menu-item';
+                menuItem.setAttribute('data-category', item.category);
+                
+                if (item.dietary) {
+                    item.dietary.forEach(diet => {
+                        menuItem.setAttribute(`data-${diet}`, true);
+                    });
+                }
+                
+                let badgesHTML = '';
+                if (item.dietary && item.dietary.includes('vegan')) {
+                    badgesHTML += '<span class="badge badge-vegan">Vegan</span>';
+                }
+                if (item.dietary && item.dietary.includes('gluten-free')) {
+                    badgesHTML += '<span class="badge badge-gluten-free">Gluten-Free</span>';
+                }
+                if (item.dietary && item.dietary.includes('popular')) {
+                    badgesHTML += '<span class="badge badge-popular">Popular</span>';
+                }
+                if (!item.available) {
+                    badgesHTML += '<span class="badge badge-sold-out">Sold Out</span>';
+                }
+                
+                menuItem.innerHTML = `
+                    <div class="menu-item-image">
+                        <img src="${item.image}" alt="${item.name}">
+                        <div class="menu-item-badges">
+                            ${badgesHTML}
+                        </div>
+                    </div>
+                    <div class="menu-item-content">
+                        <div class="menu-item-header">
+                            <h3 class="menu-item-title">${item.name}</h3>
+                            <div class="menu-item-price">$${item.price.toFixed(2)}</div>
+                        </div>
+                        <p class="menu-item-description">${item.description}</p>
+                        <div class="menu-item-actions">
+                            <button class="add-to-cart ${!item.available ? 'sold-out' : ''}" data-id="${item.id}" ${!item.available ? 'disabled' : ''}>
+                                <i class="fas fa-cart-plus"></i> ${item.available ? 'Add to Cart' : 'Sold Out'}
+                            </button>
+                            ${item.available && item.customization ? '<button class="customize-btn" data-id="' + item.id + '">Customize</button>' : ''}
+                        </div>
+                    </div>
+                `;
+                
+                menuGrid.appendChild(menuItem);
+            });
+            
+            // Add Event Listeners for Add to Cart buttons
+            const addToCartBtns = document.querySelectorAll('.add-to-cart:not(.sold-out)');
+            addToCartBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    const item = menuData.find(item => item.id === itemId);
+                    
+                    if (item) {
+                        // If item has customization options, show customize modal
+                        if (item.customization && Object.keys(item.customization).length > 0) {
+                            showCustomizeModal(item);
+                        } else {
+                            // Otherwise add directly to cart
+                            addToCart({
+                                ...item,
+                                quantity: 1,
+                                finalPrice: item.price
+                            });
+                            
+                            showNotification(`${item.name} added to cart!`);
+                        }
+                    }
+                });
+            });
+            
+            // Add Event Listeners for Customize buttons
+            const customizeBtns = document.querySelectorAll('.customize-btn');
+            customizeBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const itemId = parseInt(this.getAttribute('data-id'));
+                    const item = menuData.find(item => item.id === itemId);
+                    
+                    if (item) {
+                        showCustomizeModal(item);
+                    }
+                });
+            });
+        }
+        
+        // Filter Menu
+        function filterMenu() {
+            const activeCategory = document.querySelector('.filter-btn.active').getAttribute('data-category');
+            const veganChecked = document.querySelector('input[data-filter="vegan"]').checked;
+            const glutenFreeChecked = document.querySelector('input[data-filter="gluten-free"]').checked;
+            const popularChecked = document.querySelector('input[data-filter="popular"]').checked;
+            
+            let filteredItems = [...menuData];
+            
+            // Filter by category
+            if (activeCategory !== 'all') {
+                filteredItems = filteredItems.filter(item => item.category === activeCategory);
+            }
+            
+            // Filter by dietary preferences
+            if (veganChecked) {
+                filteredItems = filteredItems.filter(item => item.dietary && item.dietary.includes('vegan'));
+            }
+            
+            if (glutenFreeChecked) {
+                filteredItems = filteredItems.filter(item => item.dietary && item.dietary.includes('gluten-free'));
+            }
+            
+            if (popularChecked) {
+                filteredItems = filteredItems.filter(item => item.dietary && item.dietary.includes('popular'));
+            }
+            
+            renderMenu(filteredItems);
+        }
+        
+        // Show Customize Modal
+        function showCustomizeModal(item) {
+            currentItem = item;
+            const customizeModal = document.getElementById('customizeModal');
+            const customizeForm = document.getElementById('customizeForm');
+            
+            // Set modal title
+            document.querySelector('#customizeModal .modal-title').textContent = `Customize: ${item.name}`;
+            
+            // Clear previous form
+            customizeForm.innerHTML = '';
+            
+            // Build customization form
+            for (const [key, options] of Object.entries(item.customization)) {
+                const formGroup = document.createElement('div');
+                formGroup.className = 'form-group';
+                
+                const label = document.createElement('label');
+                // Format key for display (e.g., spiceLevel -> Spice Level)
+                const formattedKey = key.replace(/([A-Z])/g, ' $1').replace(/^./, str => str.toUpperCase());
+                label.textContent = formattedKey;
+                
+                formGroup.appendChild(label);
+                
+                // Create appropriate input based on option type
+                if (options.length <= 3) {
+                    // Radio buttons for few options
+                    const radioGroup = document.createElement('div');
+                    radioGroup.className = 'radio-group';
+                    radioGroup.setAttribute('data-group', key);
+                    
+                    options.forEach((option, index) => {
+                        const radioOption = document.createElement('label');
+                        radioOption.className = 'radio-option';
+                        
+                        const radio = document.createElement('input');
+                        radio.type = 'radio';
+                        radio.name = key;
+                        radio.setAttribute('data-value', option.name);
+                        radio.setAttribute('data-price', option.price || 0);
+                        if (index === 0) radio.checked = true;
+                        
+                        const optionText = document.createElement('span');
+                        optionText.textContent = option.name;
+                        
+                        const optionPrice = document.createElement('span');
+                        optionPrice.className = 'option-price';
+                        if (option.price > 0) {
+                            optionPrice.textContent = ` (+$${option.price.toFixed(2)})`;
+                        } else if (option.price < 0) {
+                            optionPrice.textContent = ` (-$${Math.abs(option.price).toFixed(2)})`;
+                        }
+                        
+                        radioOption.appendChild(radio);
+                        radioOption.appendChild(optionText);
+                        if (option.price !== 0) radioOption.appendChild(optionPrice);
+                        
+                        radioGroup.appendChild(radioOption);
+                    });
+                    
+                    formGroup.appendChild(radioGroup);
+                } else if (key === 'extras') {
+                    // Checkboxes for extras
+                    const checkboxGroup = document.createElement('div');
+                    checkboxGroup.className = 'checkbox-group';
+                    checkboxGroup.setAttribute('data-group', key);
+                    
+                    options.forEach(option => {
+                        const checkboxOption = document.createElement('label');
+                        checkboxOption.className = 'checkbox-option';
+                        
+                        const checkbox = document.createElement('input');
+                        checkbox.type = 'checkbox';
+                        checkbox.setAttribute('data-value', option.name);
+                        checkbox.setAttribute('data-price', option.price || 0);
+                        
+                        const optionText = document.createElement('span');
+                        optionText.textContent = option.name;
+                        
+                        const optionPrice = document.createElement('span');
+                        optionPrice.className = 'option-price';
+                        if (option.price > 0) {
+                            optionPrice.textContent = ` (+$${option.price.toFixed(2)})`;
+                        }
+                        
+                        checkboxOption.appendChild(checkbox);
+                        checkboxOption.appendChild(optionText);
+                        if (option.price > 0) checkboxOption.appendChild(optionPrice);
+                        
+                        checkboxGroup.appendChild(checkboxOption);
+                    });
+                    
+                    formGroup.appendChild(checkboxGroup);
+                } else {
+                    // Select dropdown for many options
+                    const select = document.createElement('select');
+                    select.className = 'form-control';
+                    select.name = key;
+                    
+                    options.forEach((option, index) => {
+                        const optionEl = document.createElement('option');
+                        optionEl.value = index;
+                        optionEl.textContent = option.name;
+                        optionEl.setAttribute('data-price', option.price || 0);
+                        
+                        if (option.price > 0) {
+                            optionEl.textContent += ` (+$${option.price.toFixed(2)})`;
+                        } else if (option.price < 0) {
+                            optionEl.textContent += ` (-$${Math.abs(option.price).toFixed(2)})`;
+                        }
+                        
+                        select.appendChild(optionEl);
+                    });
+                    
+                    formGroup.appendChild(select);
+                }
+                
+                customizeForm.appendChild(formGroup);
+            }
+            
+            customizeModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Add to Cart
+        function addToCart(item) {
+            // Check if item already in cart
+            const existingItemIndex = cart.findIndex(cartItem => 
+                cartItem.id === item.id && 
+                JSON.stringify(cartItem.customizations || {}) === JSON.stringify(item.customizations || {})
+            );
+            
+            if (existingItemIndex !== -1) {
+                // Increment quantity if already in cart
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                // Add new item to cart
+                cart.push(item);
+            }
+            
+            updateCartCount();
+        }
+        
+        // Update Cart Count
+        function updateCartCount() {
+            const cartCounts = document.querySelectorAll('.cart-count');
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            cartCounts.forEach(count => {
+                count.textContent = totalItems;
+            });
+        }
+        
+        // Update Cart Modal
+        function updateCart() {
+            const cartItems = document.getElementById('cartItems');
+            const subtotalEl = document.getElementById('subtotal');
+            const deliveryFeeEl = document.getElementById('deliveryFee');
+            const totalEl = document.getElementById('total');
+            
+            // Clear previous items
+            cartItems.innerHTML = '';
+            
+            if (cart.length === 0) {
+                cartItems.innerHTML = '<p>Your cart is empty.</p>';
+                subtotalEl.textContent = '$0.00';
+                deliveryFeeEl.textContent = '$0.00';
+                totalEl.textContent = '$0.00';
+                return;
+            }
+            
+            // Add cart items
+            cart.forEach((item, index) => {
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                
+                let customizationText = '';
+                if (item.customizations) {
+                    for (const [key, value] of Object.entries(item.customizations)) {
+                        if (Array.isArray(value)) {
+                            if (value.length > 0) {
+                                const values = value.map(v => v.value).join(', ');
+                                customizationText += `<div>${key}: ${values}</div>`;
+                            }
+                        } else {
+                            customizationText += `<div>${key}: ${value.value}</div>`;
+                        }
+                    }
+                }
+                
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        ${customizationText ? `<div class="cart-item-customization">${customizationText}</div>` : ''}
+                    </div>
+                    <div class="cart-item-price">$${(item.finalPrice * item.quantity).toFixed(2)}</div>
+                    <div class="cart-item-quantity">
+                        <button class="quantity-btn decrease-quantity" data-index="${index}">-</button>
+                        <span>${item.quantity}</span>
+                        <button class="quantity-btn increase-quantity" data-index="${index}">+</button>
+                    </div>
+                    <button class="cart-item-remove" data-index="${index}">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                `;
+                
+                cartItems.appendChild(cartItem);
+            });
+            
+            // Calculate totals
+            const subtotal = cart.reduce((total, item) => total + (item.finalPrice * item.quantity), 0);
+            const deliveryFee = subtotal > 0 ? 2.99 : 0;
+            const total = subtotal + deliveryFee;
+            
+            subtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            deliveryFeeEl.textContent = `$${deliveryFee.toFixed(2)}`;
+            totalEl.textContent = `$${total.toFixed(2)}`;
+            
+            // Add event listeners for quantity buttons
+            const decreaseButtons = document.querySelectorAll('.decrease-quantity');
+            const increaseButtons = document.querySelectorAll('.increase-quantity');
+            const removeButtons = document.querySelectorAll('.cart-item-remove');
+            
+            decreaseButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    if (cart[index].quantity > 1) {
+                        cart[index].quantity -= 1;
+                    } else {
+                        cart.splice(index, 1);
+                    }
+                    updateCart();
+                    updateCartCount();
+                });
+            });
+            
+            increaseButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cart[index].quantity += 1;
+                    updateCart();
+                    updateCartCount();
+                });
+            });
+            
+            removeButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cart.splice(index, 1);
+                    updateCart();
+                    updateCartCount();
+                });
+            });
+        }
+        
+        // Update Checkout Summary
+        function updateCheckoutSummary() {
+            const subtotal = cart.reduce((total, item) => total + (item.finalPrice * item.quantity), 0);
+            const deliveryFee = document.querySelector('input[name="deliveryOption"]:checked').value === 'delivery' ? 2.99 : 0;
+            const total = subtotal + deliveryFee;
+            
+            document.getElementById('checkoutSubtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('checkoutDeliveryFee').textContent = `$${deliveryFee.toFixed(2)}`;
+            document.getElementById('checkoutTotal').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Update Total
+        function updateTotal(deliveryFee) {
+            const subtotal = cart.reduce((total, item) => total + (item.finalPrice * item.quantity), 0);
+            const total = subtotal + deliveryFee;
+            document.getElementById('checkoutTotal').textContent = `$${total.toFixed(2)}`;
+        }
+        
+        // Render Testimonials
+        function renderTestimonials() {
+            const testimonialTrack = document.getElementById('testimonialTrack');
+            
+            testimonials.forEach(testimonial => {
+                const testimonialDiv = document.createElement('div');
+                testimonialDiv.className = 'testimonial';
+                
+                testimonialDiv.innerHTML = `
+                    <div class="testimonial-content">
+                        <p class="testimonial-text">${testimonial.text}</p>
+                        <div class="testimonial-author">
+                            <div class="author-image">
+                                <img src="${testimonial.image}" alt="${testimonial.name}">
+                            </div>
+                            <div class="author-info">
+                                <h4>${testimonial.name}</h4>
+                                <p>${testimonial.location}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                testimonialTrack.appendChild(testimonialDiv);
+            });
+            
+            updateTestimonialSlider();
+        }
+        
+        // Update Testimonial Slider
+        function updateTestimonialSlider() {
+            const testimonialTrack = document.getElementById('testimonialTrack');
+            testimonialTrack.style.transform = `translateX(-${currentTestimonialIndex * 100}%)`;
+        }
+        
+        // Show Notification
+        function showNotification(message, type = 'success') {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Style the notification
+            notification.style.position = 'fixed';
+            notification.style.bottom = '20px';
+            notification.style.right = '20px';
+            notification.style.backgroundColor = type === 'success' ? '#27ae60' : '#e74c3c';
+            notification.style.color = 'white';
+            notification.style.padding = '12px 20px';
+            notification.style.borderRadius = '4px';
+            notification.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.15)';
+            notification.style.zIndex = '9999';
+            notification.style.display = 'flex';
+            notification.style.alignItems = 'center';
+            notification.style.animation = 'fadeIn 0.3s ease';
+            
+            // Add to body
+            document.body.appendChild(notification);
+            
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+        
+        // Close All Modals
+        function closeAllModals() {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.classList.remove('active');
+            });
+            document.body.style.overflow = '';
+        }
+    </script>
+</body>
+</html>
